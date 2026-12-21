@@ -4,6 +4,11 @@ Notable changes to ModbusTool, newest first. Each section is also the text of it
 [GitHub release](https://github.com/chetto1983/ModbusTool/releases): the Release workflow
 publishes the section whose heading matches the pushed `vX.Y.Z` tag. The full history is in git.
 
+## v3.6.1 — 2026-12-21
+
+Security maintenance release: updated Rust dependencies flagged by cargo-audit
+(serde_json, url, cookie and serde), no functional changes.
+
 ## v3.6.0 — 2026-11-11
 
 Unit 255 for the slave, the unit most Modbus TCP devices answer as.
