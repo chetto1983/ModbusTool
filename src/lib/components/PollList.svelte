@@ -1,6 +1,7 @@
 <script lang="ts">
   import { m } from "../../paraglide/messages.js";
   import Modal from "./Modal.svelte";
+  import ModalActions from "./ModalActions.svelte";
   import PollForm from "./PollForm.svelte";
   import { app, master } from "../state.svelte";
   import { newPoll, READ_KINDS, removePoll, savePoll, startPoll, stopPoll } from "../masterActions.svelte";
@@ -85,10 +86,7 @@
   <Modal title={isNew ? m.polls_new() : m.polls_edit()} onsubmit={save} onclose={() => (draft = null)}>
     <PollForm bind:poll={draft} />
     {#snippet actions()}
-      {#if !isNew}<button type="button" class="btn ghost" onclick={remove}>{m.common_delete()}</button>{/if}
-      <span class="spacer"></span>
-      <button type="button" class="btn" onclick={() => (draft = null)}>{m.common_cancel()}</button>
-      <button type="submit" class="btn primary">{m.common_save()}</button>
+      <ModalActions {isNew} onremove={remove} oncancel={() => (draft = null)} />
     {/snippet}
   </Modal>
 {/if}
