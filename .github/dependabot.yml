@@ -35,3 +35,8 @@ updates:
       day: monday
     commit-message:
       prefix: "ci(deps)"
+    groups:
+      # init and analyze must stay at the same version or CodeQL fails.
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"
