@@ -34,7 +34,7 @@
     "@tauri-apps/cli": "^2.12.4",
     "@tsconfig/svelte": "^5.0.8",
     "@vitest/coverage-v8": "^5.1.0",
-    "fast-check": "^4.10.2",
+    "fast-check": "^5.0.1",
     "happy-dom": "^21.0.4",
     "jscpd": "^4.3.0",
     "knip": "^6.44.1",
