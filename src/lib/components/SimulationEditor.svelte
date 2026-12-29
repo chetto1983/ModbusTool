@@ -1,6 +1,7 @@
 <script lang="ts">
   import { m } from "../../paraglide/messages.js";
   import Modal from "./Modal.svelte";
+  import ModalActions from "./ModalActions.svelte";
   import SimulationForm from "./SimulationForm.svelte";
   import { app } from "../state.svelte";
   import { newRule, removeRule, saveRule, simulationErrors, TABLES } from "../slaveActions.svelte";
@@ -66,10 +67,7 @@
   <Modal title={isNew ? m.sim_new() : m.sim_edit()} onsubmit={save} onclose={() => (draft = null)}>
     <SimulationForm bind:rule={draft} />
     {#snippet actions()}
-      {#if !isNew}<button type="button" class="btn ghost" onclick={remove}>{m.common_delete()}</button>{/if}
-      <span class="spacer"></span>
-      <button type="button" class="btn" onclick={() => (draft = null)}>{m.common_cancel()}</button>
-      <button type="submit" class="btn primary">{m.common_save()}</button>
+      <ModalActions {isNew} onremove={remove} oncancel={() => (draft = null)} />
     {/snippet}
   </Modal>
 {/if}

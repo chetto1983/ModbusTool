@@ -2,6 +2,7 @@
   import { m } from "../../paraglide/messages.js";
   import DashboardGrid from "./DashboardGrid.svelte";
   import Modal from "./Modal.svelte";
+  import ModalActions from "./ModalActions.svelte";
   import PanelBody from "./PanelBody.svelte";
   import PanelForm from "./PanelForm.svelte";
   import PanelFrame from "./PanelFrame.svelte";
@@ -168,10 +169,7 @@
   >
     <PanelForm bind:panel={draft} />
     {#snippet actions()}
-      {#if !isNew}<button type="button" class="btn ghost" onclick={remove}>{m.common_delete()}</button>{/if}
-      <span class="spacer"></span>
-      <button type="button" class="btn" onclick={() => (draft = null)}>{m.common_cancel()}</button>
-      <button type="submit" class="btn primary">{m.common_save()}</button>
+      <ModalActions {isNew} onremove={remove} oncancel={() => (draft = null)} />
     {/snippet}
   </Modal>
 {/if}
