@@ -30,6 +30,7 @@
     "@inlang/plugin-message-format": "^4.6.4",
     "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.2.0",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tauri-apps/cli": "^2.12.4",
     "@tsconfig/svelte": "^5.0.9",
@@ -44,7 +45,7 @@
     "prettier-plugin-svelte": "^4.2.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
-    "typescript": "~5.9.3",
+    "typescript": "~7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.0",
     "webdriverio": "^10.2.0"
