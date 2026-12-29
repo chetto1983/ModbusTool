@@ -32,7 +32,7 @@
     "@stryker-mutator/vitest-runner": "^10.2.0",
     "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
-    "@tauri-apps/cli": "^2.12.4",
+    "@tauri-apps/cli": "^2.13.1",
     "@tsconfig/svelte": "^5.0.9",
     "@vitest/coverage-v8": "^5.1.2",
     "fast-check": "^5.0.1",
@@ -51,9 +51,9 @@
     "webdriverio": "^10.2.0"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.12.4",
-    "@tauri-apps/plugin-dialog": "^2.8.4",
-    "@tauri-apps/plugin-fs": "^2.7.1",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-fs": "^2.8.0",
     "@tauri-apps/plugin-process": "^2.4.0",
     "@tauri-apps/plugin-updater": "^2.14.1",
     "color-picker-svelte": "^2.0.4",

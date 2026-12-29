@@ -5,7 +5,7 @@ description = "Modbus TCP/UDP/RTU/ASCII master and slave tool"
 authors = ["ModbusTool contributors"]
 license = "MIT"
 edition = "2021"
-rust-version = "1.77"
+rust-version = "1.92"
 
 [lib]
 name = "modbus_tool_lib"
@@ -38,4 +38,4 @@ tauri-plugin-updater = "2.14"
 
 # The webview's language under a C locale (src/webview_locale.rs); the version Tauri already uses.
 [target.'cfg(target_os = "linux")'.dependencies]
-webkit2gtk = "2.0"
+webkit2gtk = "3"
