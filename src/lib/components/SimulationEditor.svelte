@@ -1,6 +1,7 @@
 <script lang="ts">
   import { m } from "../../paraglide/messages.js";
   import Modal from "./Modal.svelte";
+  import ModalActions from "./ModalActions.svelte";
   import SimulationForm from "./SimulationForm.svelte";
   import { app } from "../state.svelte";
   import { newRule, removeRule, saveRule, simulationErrors, TABLES } from "../slaveActions.svelte";
@@ -40,20 +41,22 @@
   <header class="panel-head">
     <h2 class="panel-title">{m.sim_title()}</h2>
     <span class="spacer"></span>
-    <button class="btn small" onclick={() => (draft = newRule(unit, table, address))} title={m.sim_add_hint()}
-      >{m.common_add()}</button
-    >
+    <button class="btn small" onclick={() => (draft = newRule(unit, table, address))} title={m.sim_add_hint()}>
+      {m.common_add()}
+    </button>
   </header>
   <ul class="list">
     {#each rules as rule, i (rule.id)}
-      <li class="rule" class:off={!rule.enabled}>
+      <li class={["rule", { off: !rule.enabled }]}>
         <input type="checkbox" bind:checked={rule.enabled} aria-label={m.common_enabled()} />
         <span class="what data">{summary(rule)}</span>
         <button
           class="btn small ghost icon"
           aria-label={m.sim_edit_named({ number: i + 1 })}
-          onclick={() => (draft = $state.snapshot(rule))}>✎</button
+          onclick={() => (draft = $state.snapshot(rule))}
         >
+          ✎
+        </button>
         {#if simulationErrors[rule.id]}<div class="error-line">{simulationErrors[rule.id]}</div>{/if}
       </li>
     {:else}
@@ -66,10 +69,7 @@
   <Modal title={isNew ? m.sim_new() : m.sim_edit()} onsubmit={save} onclose={() => (draft = null)}>
     <SimulationForm bind:rule={draft} />
     {#snippet actions()}
-      {#if !isNew}<button type="button" class="btn ghost" onclick={remove}>{m.common_delete()}</button>{/if}
-      <span class="spacer"></span>
-      <button type="button" class="btn" onclick={() => (draft = null)}>{m.common_cancel()}</button>
-      <button type="submit" class="btn primary">{m.common_save()}</button>
+      <ModalActions {isNew} onremove={remove} oncancel={() => (draft = null)} />
     {/snippet}
   </Modal>
 {/if}

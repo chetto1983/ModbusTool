@@ -78,9 +78,9 @@
           spellcheck="false"
           placeholder="COM1, /dev/ttyUSB0"
         />
-        <button class="btn small ghost" type="button" onclick={refreshPorts} {disabled} title={m.link_rescan()}
-          >↻</button
-        >
+        <button class="btn small ghost" type="button" onclick={refreshPorts} {disabled} title={m.link_rescan()}>
+          ↻
+        </button>
       </div>
       <datalist id="serial-ports">
         {#each ports as port (port)}<option value={port}></option>{/each}

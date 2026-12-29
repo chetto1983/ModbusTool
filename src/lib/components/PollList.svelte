@@ -1,6 +1,7 @@
 <script lang="ts">
   import { m } from "../../paraglide/messages.js";
   import Modal from "./Modal.svelte";
+  import ModalActions from "./ModalActions.svelte";
   import PollForm from "./PollForm.svelte";
   import { app, master } from "../state.svelte";
   import { newPoll, READ_KINDS, removePoll, savePoll, startPoll, stopPoll } from "../masterActions.svelte";
@@ -41,7 +42,7 @@
 
   <ul class="list">
     {#each polls as poll (poll.id)}
-      <li class="item" class:active={poll.id === master.selectedPoll}>
+      <li class={["item", { active: poll.id === master.selectedPoll }]}>
         <button class="select" onclick={() => (master.selectedPoll = poll.id)}>
           <span class="led {status(poll.id)}"></span>
           <span class="name">{poll.name}</span>
@@ -53,21 +54,27 @@
           <button
             class="btn small ghost icon"
             aria-label={m.polls_stop_named({ name: poll.name })}
-            onclick={() => stopPoll(poll.id)}>■</button
+            onclick={() => stopPoll(poll.id)}
           >
+            ■
+          </button>
         {:else}
           <button
             class="btn small ghost icon"
             aria-label={m.polls_start_named({ name: poll.name })}
             disabled={!master.connected}
-            onclick={() => startPoll(poll)}>▶</button
+            onclick={() => startPoll(poll)}
           >
+            ▶
+          </button>
         {/if}
         <button
           class="btn small ghost icon"
           aria-label={m.polls_edit_named({ name: poll.name })}
-          onclick={() => (draft = $state.snapshot(poll))}>✎</button
+          onclick={() => (draft = $state.snapshot(poll))}
         >
+          ✎
+        </button>
       </li>
     {:else}
       <li class="empty muted">{m.polls_empty()}</li>
@@ -79,10 +86,7 @@
   <Modal title={isNew ? m.polls_new() : m.polls_edit()} onsubmit={save} onclose={() => (draft = null)}>
     <PollForm bind:poll={draft} />
     {#snippet actions()}
-      {#if !isNew}<button type="button" class="btn ghost" onclick={remove}>{m.common_delete()}</button>{/if}
-      <span class="spacer"></span>
-      <button type="button" class="btn" onclick={() => (draft = null)}>{m.common_cancel()}</button>
-      <button type="submit" class="btn primary">{m.common_save()}</button>
+      <ModalActions {isNew} onremove={remove} oncancel={() => (draft = null)} />
     {/snippet}
   </Modal>
 {/if}

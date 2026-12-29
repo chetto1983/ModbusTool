@@ -109,7 +109,7 @@
   <section class="panel data-panel" style="--i: 2">
     <header class="panel-head tabs">
       {#each TABLES as t (t.id)}
-        <button class="tab" class:active={table === t.id} onclick={() => (table = t.id)}>{t.label}</button>
+        <button class={["tab", { active: table === t.id }]} onclick={() => (table = t.id)}>{t.label}</button>
       {/each}
       <span class="spacer"></span>
       <button class="btn small" onclick={importHere}>{m.common_import()}</button>
