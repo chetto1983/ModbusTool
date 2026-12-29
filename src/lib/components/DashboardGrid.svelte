@@ -49,15 +49,13 @@
   /** Panels added after the grid started are handed to it; removed ones are released. */
   function gridItem(element: HTMLElement) {
     if (grid && !(element as GridItemHTMLElement).gridstackNode) grid.makeWidget(element);
-    return {
-      destroy() {
-        grid?.removeWidget(element as GridItemHTMLElement, false, false);
-      },
+    return () => {
+      grid?.removeWidget(element as GridItemHTMLElement, false, false);
     };
   }
 </script>
 
-<div class="grid-stack" class:editing bind:this={host}>
+<div class={["grid-stack", { editing }]} bind:this={host}>
   {#each panels as item (item.id)}
     <div
       class="grid-stack-item"
@@ -68,7 +66,7 @@
       gs-h={item.place.h}
       gs-min-w={2}
       gs-min-h={2}
-      use:gridItem
+      {@attach gridItem}
     >
       <div class="grid-stack-item-content">{@render panel(item)}</div>
     </div>

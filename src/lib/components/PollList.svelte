@@ -41,7 +41,7 @@
 
   <ul class="list">
     {#each polls as poll (poll.id)}
-      <li class="item" class:active={poll.id === master.selectedPoll}>
+      <li class={["item", { active: poll.id === master.selectedPoll }]}>
         <button class="select" onclick={() => (master.selectedPoll = poll.id)}>
           <span class="led {status(poll.id)}"></span>
           <span class="name">{poll.name}</span>
@@ -53,21 +53,27 @@
           <button
             class="btn small ghost icon"
             aria-label={m.polls_stop_named({ name: poll.name })}
-            onclick={() => stopPoll(poll.id)}>■</button
+            onclick={() => stopPoll(poll.id)}
           >
+            ■
+          </button>
         {:else}
           <button
             class="btn small ghost icon"
             aria-label={m.polls_start_named({ name: poll.name })}
             disabled={!master.connected}
-            onclick={() => startPoll(poll)}>▶</button
+            onclick={() => startPoll(poll)}
           >
+            ▶
+          </button>
         {/if}
         <button
           class="btn small ghost icon"
           aria-label={m.polls_edit_named({ name: poll.name })}
-          onclick={() => (draft = $state.snapshot(poll))}>✎</button
+          onclick={() => (draft = $state.snapshot(poll))}
         >
+          ✎
+        </button>
       </li>
     {:else}
       <li class="empty muted">{m.polls_empty()}</li>

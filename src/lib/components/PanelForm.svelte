@@ -63,8 +63,10 @@
           class="btn small ghost icon"
           aria-label={m.panel_remove_variable()}
           disabled={variables.length === 1}
-          onclick={() => variables.splice(i, 1)}>✕</button
+          onclick={() => variables.splice(i, 1)}
         >
+          ✕
+        </button>
       {/snippet}
     </VariableFields>
   {/each}
@@ -72,8 +74,9 @@
     type="button"
     class="btn small"
     onclick={() => variables.push({ ...(variables.at(-1) ?? newVariable()), name: "", colour: null })}
-    >{m.panel_add_variable()}</button
   >
+    {m.panel_add_variable()}
+  </button>
 {/snippet}
 
 <label class="field">
@@ -109,7 +112,7 @@
 {:else if panel.kind === "bars"}
   {@render variableList(panel.variables)}
 {:else if panel.kind === "table"}
-  {@const table = panel}
+  {const table = panel}
   {#each table.rows as row, i (i)}
     <VariableFields bind:variable={row.variable} legend={m.panel_variable_number({ number: i + 1 })}>
       {#snippet actions()}
@@ -118,8 +121,10 @@
           class="btn small ghost icon"
           aria-label={m.panel_remove_variable()}
           disabled={table.rows.length === 1}
-          onclick={() => table.rows.splice(i, 1)}>✕</button
+          onclick={() => table.rows.splice(i, 1)}
         >
+          ✕
+        </button>
       {/snippet}
     </VariableFields>
     <div class="grid-2">
@@ -134,8 +139,9 @@
       type="button"
       class="btn small"
       onclick={() => table.rows.push(newTableRow({ ...(table.rows.at(-1)?.variable ?? newVariable()), name: "" }))}
-      >{m.panel_add_variable()}</button
     >
+      {m.panel_add_variable()}
+    </button>
     <button type="button" class="btn small" onclick={() => exportMap(table)}>{m.map_export()}</button>
   </div>
 {:else if panel.kind === "value"}
@@ -195,7 +201,7 @@
     <ScalingFields bind:scaling={panel.target.scaling} type={panel.target.dataType} invertible />
   {/if}
   {#if panel.kind === "button"}
-    {@const button = panel}
+    {const button = panel}
     <label class="field">
       {m.panel_write_value()}
       {@render valueInput(
@@ -227,16 +233,19 @@
               class="btn small ghost icon"
               aria-label={m.panel_remove_option()}
               disabled={panel.options.length === 1}
-              onclick={() => panel.kind === "select" && panel.options.splice(i, 1)}>✕</button
+              onclick={() => panel.kind === "select" && panel.options.splice(i, 1)}
             >
+              ✕
+            </button>
           </div>
         {/each}
         <button
           type="button"
           class="btn small"
           onclick={() => panel.kind === "select" && panel.options.push({ label: "", value: "" })}
-          >{m.panel_add_option()}</button
         >
+          {m.panel_add_option()}
+        </button>
       </fieldset>
     {:else if panel.kind === "number"}
       <div class="grid-2">
@@ -244,7 +253,7 @@
         <label class="field">{m.panel_max()}<input type="number" step="any" bind:value={panel.max} /></label>
       </div>
     {/if}
-    {@const command = panel}
+    {const command = panel}
     <label class="check">
       <input
         type="checkbox"

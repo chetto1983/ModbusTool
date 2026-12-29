@@ -23,8 +23,8 @@
   } = $props();
 </script>
 
-<article class="panel frame" class:fullscreen>
-  <header class:panel-drag={editing && !fullscreen}>
+<article class={["panel frame", { fullscreen }]}>
+  <header class={{ "panel-drag": editing && !fullscreen }}>
     <h3 {title}>{title}</h3>
     {#if editing && !fullscreen}
       <button class="btn small ghost icon" aria-label={m.panel_edit({ title })} onclick={onedit}>✎</button>
@@ -33,8 +33,10 @@
       <button
         class="btn small ghost icon"
         aria-label={fullscreen ? m.panel_close({ title }) : m.panel_fullscreen({ title })}
-        onclick={onfullscreen}>{fullscreen ? "✕" : "⤢"}</button
+        onclick={onfullscreen}
       >
+        {fullscreen ? "✕" : "⤢"}
+      </button>
     {/if}
   </header>
   <div class="body">{@render children()}</div>
