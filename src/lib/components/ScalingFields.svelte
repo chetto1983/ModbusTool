@@ -30,9 +30,9 @@
   </label>
   {#if scaling}
     <div class="grid-2">
-      <label class="field"
-        >{m.scaling_raw_min()}<input type="number" step="any" required bind:value={scaling.rawMin} /></label
-      >
+      <label class="field">
+        {m.scaling_raw_min()}<input type="number" step="any" required bind:value={scaling.rawMin} />
+      </label>
       <label class="field">
         {m.scaling_raw_max()}
         <input
@@ -44,9 +44,9 @@
           onfocus={(e) => scaling && checkSpan(e.currentTarget, scaling.rawMin, true)}
         />
       </label>
-      <label class="field"
-        >{m.scaling_eng_min()}<input type="number" step="any" required bind:value={scaling.engMin} /></label
-      >
+      <label class="field">
+        {m.scaling_eng_min()}<input type="number" step="any" required bind:value={scaling.engMin} />
+      </label>
       <label class="field">
         {m.scaling_eng_max()}
         <input

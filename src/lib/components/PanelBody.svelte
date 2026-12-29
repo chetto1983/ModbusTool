@@ -96,7 +96,7 @@
 {:else if panel.kind === "bars"}
   <div class="bars">
     {#each bars as bar, i (i)}
-      <div class="bar" class:stale={bar.stale}>
+      <div class={["bar", { stale: bar.stale }]}>
         <span class="label" title={bar.label}>{bar.label}</span>
         <span class="track"><i style:width="{bar.share * 100}%" style:background={bar.colour}></i></span>
         <span class="data number">{bar.value ?? "—"}</span>
@@ -106,10 +106,9 @@
     {/each}
   </div>
 {:else if panel.kind === "lamp"}
-  <div class="centre" class:stale={stale(panel.variable)}>
+  <div class={["centre", { stale: stale(panel.variable) }]}>
     <span
-      class="lamp"
-      class:on={(valueOf(panel.variable) ?? 0) !== 0}
+      class={["lamp", { on: (valueOf(panel.variable) ?? 0) !== 0 }]}
       style:--lamp={colourCss(panel.variable.colour ?? "success", 0)}
     ></span>
   </div>
@@ -119,15 +118,16 @@
       class="btn primary command"
       disabled={!master.connected || writing}
       title={master.connected ? undefined : m.panel_needs_connection()}
-      onclick={press}>{panel.title}</button
+      onclick={press}
     >
+      {panel.title}
+    </button>
   </div>
 {:else if panel.kind === "switch"}
-  {@const on = (valueOf(panel.state) ?? 0) !== 0}
-  <div class="centre" class:stale={stale(panel.state)}>
+  {const on = $derived((valueOf(panel.state) ?? 0) !== 0)}
+  <div class={["centre", { stale: stale(panel.state) }]}>
     <button
-      class="switch"
-      class:on
+      class={["switch", { on }]}
       role="switch"
       aria-checked={on}
       aria-label={panel.title}
@@ -139,8 +139,8 @@
     </button>
   </div>
 {:else if panel.kind === "select"}
-  {@const shown = chosen(panel)}
-  <div class="centre" class:stale={stale(panel.state)}>
+  {const shown = $derived(chosen(panel))}
+  <div class={["centre", { stale: stale(panel.state) }]}>
     {#key `${shown}#${writes}`}
       <select
         class="command"
@@ -157,8 +157,7 @@
   </div>
 {:else if panel.kind === "number"}
   <form
-    class="centre setpoint"
-    class:stale={stale(panel.state)}
+    class={["centre setpoint", { stale: stale(panel.state) }]}
     onsubmit={(e) => {
       e.preventDefault();
       void write(setpoint);
@@ -177,8 +176,10 @@
       <button
         class="btn primary"
         disabled={!master.connected || writing}
-        title={master.connected ? undefined : m.panel_needs_connection()}>{m.panel_set()}</button
+        title={master.connected ? undefined : m.panel_needs_connection()}
       >
+        {m.panel_set()}
+      </button>
     </div>
   </form>
 {/if}

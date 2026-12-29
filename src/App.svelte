@@ -90,9 +90,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.glyph} /></svg>
         <span>{item.label()}</span>
         <i
-          class="led"
-          class:on={status(item.id) && item.id !== "traffic"}
-          class:warn={item.id === "traffic" && status(item.id)}
+          class={[
+            "led",
+            { on: status(item.id) && item.id !== "traffic", warn: item.id === "traffic" && status(item.id) },
+          ]}
         ></i>
       </button>
     {/each}
@@ -100,7 +101,7 @@
     <button class="nav" onclick={() => (updates.settingsOpen = true)}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19" /></svg>
       <span>{m.updates_title()}</span>
-      <i class="led on" class:hidden={!updates.available}></i>
+      <i class={["led on", { hidden: !updates.available }]}></i>
     </button>
     <label class="nav language">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -139,9 +140,9 @@
       <span class="file">{app.projectPath ? fileName(app.projectPath) : m.project_unsaved()}</span>
       <button class="btn small" onclick={openProject} title="Ctrl+O">{m.project_open()}</button>
       <button class="btn small" onclick={() => saveProject()} title="Ctrl+S">{m.project_save()}</button>
-      <button class="btn small ghost" onclick={() => saveProject(true)} title="Ctrl+Shift+S"
-        >{m.project_save_as()}</button
-      >
+      <button class="btn small ghost" onclick={() => saveProject(true)} title="Ctrl+Shift+S">
+        {m.project_save_as()}
+      </button>
     </header>
     <main class="content">
       {#if app.view === "master"}

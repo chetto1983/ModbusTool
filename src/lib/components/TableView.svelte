@@ -17,8 +17,8 @@
     </thead>
     <tbody>
       {#each panel.rows as row, i (i)}
-        {@const value = variableValue(row.variable)}
-        <tr class:stale={variableStale(row.variable)}>
+        {const value = $derived(variableValue(row.variable))}
+        <tr class={{ stale: variableStale(row.variable) }}>
           <td class="name" title={variableLabel(row.variable)}>{variableLabel(row.variable)}</td>
           <td class="value data">{value === null ? "—" : formatNumber(value, row.decimals)}</td>
           <td class="units">{row.units}</td>

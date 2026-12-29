@@ -56,8 +56,10 @@
     aria-checked={colour === null}
     aria-label={m.colour_auto()}
     title={m.colour_auto()}
-    onclick={() => (colour = null)}>A</button
+    onclick={() => (colour = null)}
   >
+    A
+  </button>
   {#each FIXED_COLOURS as fixed (fixed)}
     <button
       type="button"
@@ -70,7 +72,7 @@
       onclick={() => (colour = fixed)}
     ></button>
   {/each}
-  <div class="custom" class:selected={isCustom} bind:this={host}>
+  <div class={["custom", { selected: isCustom }]} bind:this={host}>
     <ColorInput bind:color={picked} bind:isOpen {position} title={m.colour_custom()} />
   </div>
 </div>
