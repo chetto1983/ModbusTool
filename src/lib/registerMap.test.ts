@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { MapError, parseRegisterMap, registerMapCsv } from "./registerMap";
 import { newTableRow, newVariable, type TableRow } from "./dashboards";
 import { BYTE_ORDERS, DATA_TYPES } from "./datatypes";
