@@ -4,6 +4,16 @@ Notable changes to ModbusTool, newest first. Each section is also the text of it
 [GitHub release](https://github.com/chetto1983/ModbusTool/releases): the Release workflow
 publishes the section whose heading matches the pushed `vX.Y.Z` tag. The full history is in git.
 
+## v3.6.3 — 2026-12-29
+
+Security maintenance release: Tauri 2.13 with glib 0.22, closing the glib
+Dependabot alert, and the matching @tauri-apps packages. No functional changes.
+
+## v3.6.2 — 2026-12-29
+
+Security and dependency maintenance: cross-spawn, glob and css-what fixes,
+TypeScript 7, Svelte and Tauri tooling updates. No functional changes.
+
 ## v3.6.1 — 2026-12-21
 
 Security maintenance release: updated Rust dependencies flagged by cargo-audit
