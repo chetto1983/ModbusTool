@@ -79,10 +79,13 @@
       <button
         class="btn small ghost icon"
         aria-label={m.dashboard_rename()}
-        onclick={() => (naming = { id: dashboard.id, name: dashboard.name })}>✎</button
+        onclick={() => (naming = { id: dashboard.id, name: dashboard.name })}
       >
-      <button class="btn small ghost icon" aria-label={m.dashboard_delete()} onclick={() => (deleting = true)}>✕</button
-      >
+        ✎
+      </button>
+      <button class="btn small ghost icon" aria-label={m.dashboard_delete()} onclick={() => (deleting = true)}>
+        ✕
+      </button>
     {/if}
     <button class="btn small" onclick={startNew}>{m.dashboard_new()}</button>
     <button class="btn small" onclick={() => (mapUnit = 1)}>{m.map_import()}</button>
@@ -97,9 +100,9 @@
       </span>
       <button class="btn small" onclick={stopRecording}>{m.record_stop()}</button>
     {:else if dashboard}
-      <button class="btn small" onclick={() => startRecording(dashboard)} title={m.record_help()}
-        >{m.record_start()}</button
-      >
+      <button class="btn small" onclick={() => startRecording(dashboard)} title={m.record_help()}>
+        {m.record_start()}
+      </button>
     {/if}
     {#if dashboard}
       {#if dashboardUi.editing}
@@ -110,11 +113,11 @@
         <button class="btn small" onclick={() => (picking = true)}>{m.dashboard_add_panel()}</button>
       {/if}
       <button
-        class="btn small"
-        class:primary={dashboardUi.editing}
+        class={["btn small", { primary: dashboardUi.editing }]}
         onclick={() => (dashboardUi.editing = !dashboardUi.editing)}
-        >{dashboardUi.editing ? m.dashboard_done() : m.dashboard_edit()}</button
       >
+        {dashboardUi.editing ? m.dashboard_done() : m.dashboard_edit()}
+      </button>
     {/if}
   </header>
 

@@ -40,20 +40,22 @@
   <header class="panel-head">
     <h2 class="panel-title">{m.sim_title()}</h2>
     <span class="spacer"></span>
-    <button class="btn small" onclick={() => (draft = newRule(unit, table, address))} title={m.sim_add_hint()}
-      >{m.common_add()}</button
-    >
+    <button class="btn small" onclick={() => (draft = newRule(unit, table, address))} title={m.sim_add_hint()}>
+      {m.common_add()}
+    </button>
   </header>
   <ul class="list">
     {#each rules as rule, i (rule.id)}
-      <li class="rule" class:off={!rule.enabled}>
+      <li class={["rule", { off: !rule.enabled }]}>
         <input type="checkbox" bind:checked={rule.enabled} aria-label={m.common_enabled()} />
         <span class="what data">{summary(rule)}</span>
         <button
           class="btn small ghost icon"
           aria-label={m.sim_edit_named({ number: i + 1 })}
-          onclick={() => (draft = $state.snapshot(rule))}>✎</button
+          onclick={() => (draft = $state.snapshot(rule))}
         >
+          ✎
+        </button>
         {#if simulationErrors[rule.id]}<div class="error-line">{simulationErrors[rule.id]}</div>{/if}
       </li>
     {:else}

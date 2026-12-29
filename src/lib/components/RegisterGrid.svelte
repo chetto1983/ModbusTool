@@ -88,7 +88,7 @@
   </div>
   <div class="body">
     {#each rows as row (row.offset)}
-      <div class="line" role="row" class:stale={row.registers === null}>
+      <div class={["line", { stale: row.registers === null }]} role="row">
         <span class="addr" role="cell">{row.address}</span>
         <span role="cell">
           <input
@@ -107,8 +107,7 @@
         <span class="value" role="cell">
           {#if bits}
             <button
-              class="switch"
-              class:on={row.registers?.[0] === 1}
+              class={["switch", { on: row.registers?.[0] === 1 }]}
               disabled={!editable || row.registers === null}
               aria-label={m.grid_toggle({ address: row.address })}
               onclick={() => onWrite(row.address, [row.registers?.[0] ? 0 : 1])}
@@ -119,13 +118,13 @@
             <input
               class="edit"
               bind:value={draft}
-              use:focus
+              {@attach focus}
               onkeydown={(e) => keydown(e, row.address)}
               onblur={() => (editing = null)}
             />
           {:else}
             {#key row.registers?.join()}
-              <button class="cell" class:editable onclick={() => beginEdit(row.offset, row.registers)}>
+              <button class={["cell", { editable }]} onclick={() => beginEdit(row.offset, row.registers)}>
                 {display(row.registers)}
               </button>
             {/key}
@@ -134,8 +133,7 @@
         <span role="cell">
           {#if onTrend}
             <button
-              class="trend"
-              class:active={trended?.(row.offset)}
+              class={["trend", { active: trended?.(row.offset) }]}
               title={m.grid_plot_hint()}
               aria-label={m.grid_plot({ address: row.address })}
               onclick={() => onTrend(row.offset, labelFor(row.address) || String(row.address))}

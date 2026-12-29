@@ -41,7 +41,7 @@
   </div>
 {/snippet}
 
-<div class="value {level}" class:stale title={stale ? m.panel_stale() : undefined}>
+<div class={["value", level, { stale }]} title={stale ? m.panel_stale() : undefined}>
   {#if panel.gauge && panel.max > panel.min}
     <div class="dial">
       <Gauge

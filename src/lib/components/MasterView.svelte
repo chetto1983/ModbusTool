@@ -54,13 +54,13 @@
     {#if poll}
       <header class="panel-head">
         <h2 class="panel-title">{poll.name}</h2>
-        <span class="data muted"
-          >{m.master_range({ unit: poll.unit, first: poll.address, last: poll.address + poll.quantity - 1 })}</span
-        >
+        <span class="data muted">
+          {m.master_range({ unit: poll.unit, first: poll.address, last: poll.address + poll.quantity - 1 })}
+        </span>
         <span class="spacer"></span>
-        <button class="btn small" disabled={!master.connected} onclick={() => readOnce(poll)}
-          >{m.master_read_once()}</button
-        >
+        <button class="btn small" disabled={!master.connected} onclick={() => readOnce(poll)}>
+          {m.master_read_once()}
+        </button>
       </header>
       <div class="stats data">
         <span><b>{runtime?.stats.requests ?? 0}</b> {m.master_requests()}</span>
@@ -102,7 +102,7 @@
       <span class="spacer"></span>
       <div class="segmented" role="group" aria-label={m.trend_window()}>
         {#each TREND_WINDOWS_S as seconds (seconds)}
-          <button class:active={master.trendWindowS === seconds} onclick={() => (master.trendWindowS = seconds)}>
+          <button class={{ active: master.trendWindowS === seconds }} onclick={() => (master.trendWindowS = seconds)}>
             {seconds < 60 ? m.trend_seconds({ count: seconds }) : m.trend_minutes({ count: seconds / 60 })}
           </button>
         {/each}

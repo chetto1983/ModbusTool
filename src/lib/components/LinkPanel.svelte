@@ -10,14 +10,14 @@
 </script>
 
 <section class="panel" style="--i: 0">
-  <header class="panel-head" class:closed={!open}>
+  <header class={["panel-head", { closed: !open }]}>
     <h2 class="panel-title">
-      <button class="toggle" class:open aria-expanded={open} aria-controls={bodyId} onclick={() => (open = !open)}
-        >{title}</button
-      >
+      <button class={["toggle", { open }]} aria-expanded={open} aria-controls={bodyId} onclick={() => (open = !open)}>
+        {title}
+      </button>
     </h2>
     <span class="spacer"></span>
-    <span class="led" class:on={active}></span>
+    <span class={["led", { on: active }]}></span>
   </header>
   {#if open}
     <div class="panel-body stack" id={bodyId}>{@render children()}</div>

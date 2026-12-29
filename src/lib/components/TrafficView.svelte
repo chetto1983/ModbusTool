@@ -58,29 +58,29 @@
     <h2 class="panel-title">{m.traffic_title()}</h2>
     <div class="segmented">
       {#each ["all", "master", "slave"] as const as o (o)}
-        <button class:active={origin === o} onclick={() => (origin = o)}>{ORIGIN_LABELS[o]()}</button>
+        <button class={{ active: origin === o }} onclick={() => (origin = o)}>{ORIGIN_LABELS[o]()}</button>
       {/each}
     </div>
     <label class="check"><input type="checkbox" bind:checked={showInfo} /> {m.traffic_status_lines()}</label>
     <input class="search" placeholder={m.traffic_filter()} bind:value={search} />
     <span class="spacer"></span>
-    <span class="data muted count"
-      >{m.traffic_count({ shown: visible.length, total: traffic.events.length, limit: TRAFFIC_LIMIT })}</span
-    >
-    <button class="btn small" class:primary={traffic.paused} onclick={() => (traffic.paused = !traffic.paused)}>
+    <span class="data muted count">
+      {m.traffic_count({ shown: visible.length, total: traffic.events.length, limit: TRAFFIC_LIMIT })}
+    </span>
+    <button class={["btn small", { primary: traffic.paused }]} onclick={() => (traffic.paused = !traffic.paused)}>
       {traffic.paused ? m.traffic_resume() : m.traffic_pause()}
     </button>
     <button class="btn small" onclick={() => (traffic.events = [])}>{m.common_clear()}</button>
     <button class="btn small" disabled={visible.length === 0} onclick={exportCsv}>{m.traffic_export()}</button>
   </header>
   <div class="cols">
-    <span>{m.traffic_time()}</span><span>{m.traffic_origin()}</span><span></span><span>{m.traffic_peer()}</span><span
-      >{m.traffic_description()}</span
-    ><span>{m.traffic_bytes()}</span>
+    <span>{m.traffic_time()}</span><span>{m.traffic_origin()}</span><span></span><span>{m.traffic_peer()}</span><span>
+      {m.traffic_description()}
+    </span><span>{m.traffic_bytes()}</span>
   </div>
   <div class="body" bind:this={body} onscroll={onScroll}>
     {#each visible as e, i (i)}
-      <div class="line {e.direction}" class:exception={e.summary?.exception != null}>
+      <div class={["line", e.direction, { exception: e.summary?.exception != null }]}>
         <span class="muted">{time(e.timestampMs)}</span>
         <span class="origin">{e.origin}</span>
         <span class="dir">{arrow(e)}</span>
